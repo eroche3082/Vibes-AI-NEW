@@ -1,0 +1,57 @@
+modules = ["nodejs-20", "web", "postgresql-16", "python-3.11"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+packages = ["tree", "jq"]
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["npm", "run", "start"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[[workflows.workflow]]
+name = "Stripe LIVE Setup"
+author = 44871762
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "echo \"🚀 Setting up Stripe LIVE for Vibra AI...\""
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node stripe-setup-script.js"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "echo \"✅ Stripe setup complete! Visit /stripe-health for dashboard\""
+
+[agent]
+integrations = ["firebase_barebones_javascript==1.0.0", "javascript_gemini==1.0.0"]

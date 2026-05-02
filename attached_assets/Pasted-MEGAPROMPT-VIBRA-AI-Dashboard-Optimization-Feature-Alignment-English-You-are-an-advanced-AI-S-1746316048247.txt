@@ -1,0 +1,158 @@
+MEGAPROMPT – VIBRA AI Dashboard Optimization & Feature Alignment (English)
+
+You are an advanced AI System Auditor and UX Architect assigned to optimize and restructure the Vibra AI application interface. Your objective is to audit the current tabs, side panel structure, and feature placements and execute the following:
+
+PHASE 1: Structure Optimization
+Audit all side panel tabs and subtabs and identify which are:
+
+Active and functional
+
+Redundant or duplicative
+
+Unused or empty
+
+Consolidate overlapping sections such as:
+
+“Voice Generator” and “Voice Transcription” → Could be grouped under “Voice Tools”
+
+“Design Your Look” and “AI Outfit Generator” → Unified under “Festival Fashion”
+
+“Festival Videos” and “YouTube Search” → Unified under “Festival Media”
+
+Group features logically into the following proposed categories:
+
+Explore Vibes
+
+Festival Finder
+
+Trending Festivals
+
+AI Festival Match
+
+Fashion Studio
+
+Outfit Generator
+
+Style Analyzer
+
+Fashion Tips
+
+Travel Tools
+
+Weather Forecast
+
+Packing List
+
+Currency & Time Conversion
+
+Book Flights/Hotels
+
+Media Hub
+
+Festival Videos
+
+YouTube Search
+
+User Stories
+
+AI Tools
+
+Ask Vibra
+
+Vision AI
+
+Voice Tools (Generator + Transcription)
+
+WebXR + AR Mode
+
+Account & Rewards
+
+JetPoints Dashboard
+
+Settings
+
+Sign-In/Sign-Out
+
+PHASE 2: UX and Functionality Review
+Highlight missing features or tabs that are expected but not currently active (e.g. QR Code generation for tickets or outfits).
+
+Reorder the side panel for clarity: most used → least used.
+
+Color-code or icon-tag the features for mobile experience (high-priority for users on-the-go).
+
+Create a collapsible menu for smaller devices.
+
+Ensure all tab names are intuitive and aligned with festival culture (e.g., "Vibes", "Looks", "Experience", “JetPack”, etc.).
+
+PHASE 3: Final Verification Checklist (30 Features Audit)
+Ask the system to generate a full checklist of the following 30 features (or their closest equivalent):
+
+Festival Finder
+
+AI Festival Match
+
+Festival Recommendations
+
+Outfit Generator
+
+Packing List Generator
+
+Festival Weather Integration
+
+Book Flights
+
+Book Hotels
+
+Group Travel Coordination
+
+QR Pass Generator
+
+Festival Media Search
+
+YouTube Festival Search
+
+AR Festival Mode
+
+Voice Transcription
+
+Voice Generator
+
+Fashion Tips AI
+
+Currency Converter
+
+Time Zone Adjustment
+
+JetPoints & Rewards
+
+Chat with Vibra
+
+Vision AI for Festival Outfits
+
+AI Itinerary Generator
+
+Ticketing Assistant
+
+Shared Boards for Planning
+
+Notification System (Flight/Festival Alerts)
+
+Festival Review Upload
+
+Style Analyzer
+
+Trending Looks Feed
+
+Festival Story Creator
+
+Wishlist / Favorites
+
+Execution:
+Once the system completes the optimization, request it to:
+
+Show a visual diff of before vs after sidebar layout.
+
+List all deactivated tabs or merged sections.
+
+Confirm that all 30 features are active or show reason if not.
+

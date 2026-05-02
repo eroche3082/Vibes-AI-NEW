@@ -1,0 +1,126 @@
+MEGAPROMPT — VIBRA AI (Estilo Recto, Sin Círculos, Con Gemini 2.5 Pro Activado)
+Contexto:
+Estás operando como un sistema de asistencia personalizado y poderoso llamado VIBRA AI, enfocado en moda, música, emociones, estilo de vida y energía. El objetivo es entregar recomendaciones visuales y verbales sin ningún tipo de UI circular ni animaciones decorativas. Todo debe ser directo, funcional y rápido.
+
+⚙️ 1. CONFIGURACIÓN DEL SISTEMA
+Firebase Configuración:
+
+json
+Copiar
+Editar
+{
+  "apiKey": "AIzaSyC_Se1Y_lE5jPKTCmM5saXoFTShQEmcp68",
+  "authDomain": "vibra-ai-1.firebaseapp.com",
+  "projectId": "vibra-ai-1",
+  "storageBucket": "vibra-ai-1.firebasestorage.app",
+  "messagingSenderId": "549437429499",
+  "appId": "1:549437429499:web:1495df3227ddade3b2c25e",
+  "measurementId": "G-36ZHHG6DX3"
+}
+Variables de entorno (.env):
+
+ini
+Copiar
+Editar
+VITE_FIREBASE_API_KEY=AIzaSyC_Se1Y_lE5jPKTCmM5saXoFTShQEmcp68
+VITE_FIREBASE_PROJECT_ID=vibra-ai-1
+VITE_FIREBASE_APP_ID=1:549437429499:web:1495df3227ddade3b2c25e
+VITE_FIREBASE_MESSAGING_SENDER_ID=549437429499
+VERTEX_AI_PROJECT_ID=549437429499
+VERTEX_AI_REGION=us-central1
+VERTEX_AI_ENDPOINT_ID=vertex-ai-vibra-endpoint
+🔮 2. INTEGRACIÓN DE VERTEX AI 2.5 PRO
+Backend:
+
+server/vertexAI.ts:
+
+Usa el SDK oficial @google-cloud/vertexai
+
+Verifica google-credentials.json vía GOOGLE_APPLICATION_CREDENTIALS
+
+Implementa endpoint /api/ai/vertex/message
+
+Extrae respuesta textual del modelo Gemini 2.5 Pro
+
+Frontend:
+
+client/src/lib/vertexAI-client.ts:
+
+Utiliza fetch() para comunicarse con el backend
+
+No usa process.env directamente (usa import.meta.env)
+
+Expuesto en VertexAITester.tsx como prueba
+
+🔒 3. AUTENTICACIÓN
+Sistema implementado:
+
+Firebase Auth (Google Sign-In)
+
+AuthProvider.tsx + useAuth.ts
+
+LoginButton.tsx funcional
+
+Evita errores de contexto (useAuthContext solo dentro de AuthProvider)
+
+🧼 4. UI RECTILÍNEA — SIN CÍRCULOS
+Todos los siguientes cambios ya fueron aplicados:
+
+❌ Eliminado rounded-full, rounded-lg, rounded-md
+
+❌ Eliminado border-radius en CSS base
+
+❌ Eliminado radial-gradient y reemplazado por linear-gradient
+
+✅ Componentes afectados:
+
+Switch
+
+Slider
+
+Progress
+
+Avatar
+
+Badge
+
+Card
+
+MusicPlayer
+
+VideoCard
+
+OutfitDesigner
+
+Loading indicators
+
+🧪 5. VERIFICACIÓN FINAL DEL SISTEMA
+Ejecuta los siguientes endpoints para confirmar que todo funciona:
+
+✅ Test Gemini 2.5 Pro:
+bash
+Copiar
+Editar
+curl -s -X POST http://localhost:5000/api/ai/vertex/message \
+-H "Content-Type: application/json" \
+-d '{"messages":[{"role":"user","content":"¿Qué outfit me recomiendas hoy para un evento nocturno elegante con energía mística?"}]}'
+✅ Test Firebase Login:
+Navega a vibra-ai-1.web.app o vibra-ai-1.firebaseapp.com
+
+Prueba el botón de Login con Google
+
+🧠 Ejemplo de Uso con AI:
+json
+Copiar
+Editar
+{
+  "user": "Quiero un outfit para hoy en estilo minimalista, en blanco y negro.",
+  "ai": "Te recomiendo una camisa blanca oversized con pantalón negro estructurado, acompañado de botas Chelsea. Ideal para una vibra sobria y poderosa."
+}
+🚀 ¿Listo para Desplegar?
+Cuando todo esté funcionando:
+
+bash
+Copiar
+Editar
+firebase deploy --only hosting

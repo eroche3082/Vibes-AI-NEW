@@ -1,0 +1,95 @@
+VIBRA AI – FINAL LAUNCH MEGAPROMPT (ENGLISH VERSION)
+Language: English
+Purpose: Confirm and activate all VIBRA AI functionalities for immediate launch
+Model: gemini-2.5-pro-preview-03-25
+Project: erudite-creek-431302-q3
+Agent: Vibra AI – Festival & Music Assistant
+
+INSTRUCTIONS FOR VIBRA AI AGENT:
+
+Run a complete diagnostic and functionality verification of the system. Ensure the following 40 key action items are confirmed, fully functional, and active before declaring the platform production-ready.
+
+PHASE 1 – GENERAL CHECKLIST
+Are you connected to model gemini-2.5-pro-preview-03-25 using Vertex AI?
+
+Are you using the correct project ID: erudite-creek-431302-q3?
+
+Is the floating chat icon deployed on all routes/pages of the app?
+
+Does the chat fully expand and function on both desktop and mobile?
+
+Is voice input/output enabled and functional?
+
+Is the QR scanning button working properly?
+
+Is QR code generation active and producing valid codes?
+
+Is camera upload working for image input?
+
+Can you interpret and analyze uploaded images (Vision AI)?
+
+Is the 10-question onboarding flow fully implemented?
+
+Are onboarding answers being saved correctly to the database or API?
+
+Can users switch language during onboarding?
+
+Is the UI fully mobile responsive?
+
+Are Firebase, Stripe, and MUX properly connected?
+
+Is Stripe payment flow working in test or live mode?
+
+Do you have at least 15 working chat features?
+
+Are interactive chat buttons rendering and responding?
+
+Is the in-chat MusicPlayer working and responding to commands?
+
+Can you return relevant results when users search for festivals?
+
+Can users access artist profiles via chat commands?
+
+Are you using production data only (no sample/test data)?
+
+Is real-time error logging and reporting active?
+
+Do you have full knowledge of the backend API and endpoint structure?
+
+Can you confirm logged-in user actions within chat?
+
+Is multilingual support active and stable?
+
+PHASE 2 – ADVANCED FEATURE ACTIVATION (FOR LAUNCH TODAY)
+Implement festival search by location and name (EDC, Coachella, etc.)
+
+Provide personalized music suggestions by emotional "vibe"
+
+Auto-generate event itineraries based on dates and preferences
+
+Allow users to share tickets, QR codes, and music profiles with friends
+
+Enable VIP and Premium features: Voice-only room, Priority Access
+
+Integrate Spotify or Apple Music for user taste recognition
+
+Activate “Vibra Planner”: visual calendar for user’s event schedule
+
+Enable “Find Your Vibra Match” to connect users by musical vibe
+
+Add filter by vibe type: chill, tech, rave, organic, etc.
+
+Display a personal dashboard with music, event, and engagement stats
+
+Add visual party mode effects (light + music) for home use
+
+Unlock exclusive content via QR codes from real-world events
+
+Launch a reward system (Vibra Coins) for attending/engaging
+
+Enable direct sharing and promo campaigns from app to social media
+
+Prepare infrastructure for live events and WebSocket scaling
+
+FINAL GOAL:
+Confirm that Vibra AI is operational, connected, monetizable, and ready for live deployment. If anything is not yet implemented, report it clearly and suggest a specific fix. If all systems are functional, return a deployment-ready confirmation report.

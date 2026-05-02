@@ -1,0 +1,93 @@
+MEGAPROMPT UNIVERSAL – AGENT INTEGRATION & CHECKUP
+Este prompt se lo puedes poner a cualquier Agent (Replit, Firebase, Gemini, etc.) para que valide que todo esté activo, funcione correctamente, descargue las librerías necesarias y te dé un informe completo:
+
+prompt
+Copiar
+Editar
+AGENTE: Verifica conexión total con Vertex AI y todos los modelos avanzados aprobados para este ecosistema. Tu tarea es ejecutar un chequeo maestro y reportar lo siguiente:
+
+1. **Verifica conexión con Vertex AI usando el archivo `google_credentials.json`.**
+   - Confirma que el proyecto activo sea `erudite-creek-431302-q3`
+   - Región activa: `us-central1`
+   - Endpoint válido: `https://us-central1-aiplatform.googleapis.com`
+
+2. **Modelos que debes reconocer y tener disponibles:**
+
+Gemini 1.5 Pro: publishers/google/models/gemini-1.5-pro-preview-0409
+
+Gemini 1.5 Flash: publishers/google/models/gemini-1.5-flash-preview-0409
+
+Gemini 1.0 Pro: publishers/google/models/gemini-1.0-pro
+
+Claude 3 Sonnet: publishers/anthropic/models/claude-3-sonnet
+
+Claude 3 Opus: publishers/anthropic/models/claude-3-opus
+
+Claude 3 Haiku: publishers/anthropic/models/claude-3-haiku
+
+Mistral 7B: publishers/mistralai/models/mistral-7b
+
+Mixtral 8x7B: publishers/mistralai/models/mixtral-8x7b
+
+Meta LLaMA2 70B Chat: publishers/meta/models/llama-2-70b-chat
+
+DeepSeek v3: publishers/deepseek-ai/models/deepseek-v3
+
+Gemma 2: publishers/google/models/gemma-2b or gemma-9b
+
+Imagen (text-to-image): publishers/google/models/imagen
+
+Text-Bison (PaLM2): publishers/google/models/text-bison
+
+markdown
+Copiar
+Editar
+
+3. **Verifica que estas librerías estén instaladas:**
+   - `@google-cloud/aiplatform`
+   - `google-auth`
+   - `vertexai`
+   - `anthropic` (opcional para tests locales)
+   - `openai`, `mistralai`, `meta-llama`, `gemma` si aplica en testing externo
+
+4. **Haz un test corto de cada modelo:**
+   - Intenta una llamada de prueba tipo:
+     ```
+     generate("Say hello from [MODEL_NAME]")
+     ```
+   - Marca como ✅ si responde, ❌ si falla
+
+5. **Genera un log estructurado con:**
+   - Modelos activos
+   - Modelos fallidos
+   - Errores o keys faltantes
+   - Recomendaciones para conectar o aprobar lo pendiente
+
+6. **Incluye revisión de los API KEYS activos:**
+   - `GOOGLE_CLOUD_PROJECT_ID`
+   - `VERTEX_AI_ENDPOINT_ID`
+   - `VERTEX_MODEL_NAME`
+   - `ANTHROPIC_API_KEY`
+   - `OPENAI_API_KEY`
+   - `GEMINI_API_KEY`
+   - `MISTRAL_KEY` (si aplica)
+   - `GOOGLE_CREDENTIALS_JSON` esté presente y válido
+
+7. **Si alguno está en pending (Claude, Gemma, Imagen, etc.), marca como “Pending Approval” y sugiere activar vía console.**
+
+RESPONDE EN FORMATO JSON:
+
+```json
+{
+  "vertex_connection": "✅",
+  "models": {
+    "gemini_15_pro": "✅",
+    "claude_opus": "❌ Pending Approval",
+    ...
+  },
+  "missing_libraries": [],
+  "missing_keys": [],
+  "notes": "Recomiendo habilitar Claude 3 Haiku para testing básico multilingüe."
+}
+Finaliza con el mensaje:
+"Connection Check Completed. Awaiting deployment commands."

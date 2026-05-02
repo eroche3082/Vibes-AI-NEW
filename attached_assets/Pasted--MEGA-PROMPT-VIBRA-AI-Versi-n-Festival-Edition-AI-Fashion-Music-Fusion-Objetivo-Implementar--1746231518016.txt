@@ -1,0 +1,153 @@
+🎧 MEGA PROMPT – VIBRA AI
+Versión: Festival Edition / AI-Fashion-Music Fusion
+Objetivo: Implementar completamente la plataforma Vibra AI con una experiencia inmersiva, fashion-tech, multicanal y multisensorial, impulsada por Gemini 2.5 Pro, AR/VR, moda generativa, y sistemas de ticketing conectados con experiencias físicas y digitales.
+
+⚙️ SISTEMA ACTUAL
+Frontend: React + Tailwind (rectilíneo, sin curvas)
+
+Routing: wouter
+
+Backend: Node.js / Express con DB en memoria (modo demo)
+
+Auth: Firebase Auth
+
+AI Engine: Gemini 2.5 Pro (en proceso de activación)
+
+DB: MongoDB o PostgreSQL en futuras versiones
+
+Video: MUX (en integración)
+
+E-commerce: Printify/Printful (pendiente)
+
+✅ FUNCIONALIDADES OPERATIVAS
+Estas funciones ya están activas y no necesitan cambio inmediato:
+
+Estructura visual, navegación y login
+
+CRUD completo (festivales, usuarios, tickets)
+
+Diseño responsive y limpio
+
+Branding corregido a “Vibra AI”
+
+🔁 FUNCIONALIDADES EN PROGRESO – PRÓXIMAS A TERMINAR
+1. 🤖 Gemini 2.5 Pro – Ask Vibra
+Integrar @google/generative-ai
+
+Crear componente tipo ChatBot lateral: Ask Vibra
+
+Prompt base:
+
+js
+Copiar
+Editar
+"¿Qué festivales me recomiendas si me gusta el techno, tengo $500 y vivo en Colombia?"
+2. 👕 Generador de Outfits AI
+Usar OpenAI o Gemini + DALL·E
+
+Crear sección: “✨ Outfit Generator”
+
+Inputs: tipo de música, clima, vibra, género
+
+Output: imagen + descripción + link a Printify
+
+Ejemplo:
+
+prompt
+Copiar
+Editar
+“Crea un outfit boho-chic para mujer, festival de día, clima cálido, estilo Coachella.”
+3. 🎥 Integración con MUX
+Usar SDK oficial de MUX
+
+Reproducir trailers o sets en vivo desde /stream/:id
+
+Panel para admins: subir video, obtener streamKey
+
+4. 🛒 Tickets & Compras
+Crear carrito básico → /checkout
+
+Inputs: ticket, merch, transporte
+
+Usar Stripe o dummy logic para test
+
+Conexión futura con Ticketmaster API
+
+5. 🔔 Notificaciones
+Crear sistema tipo toast + historial
+
+Ej: “¡Tu outfit para Tomorrowland está listo!”
+
+Opcional: Push con Firebase Cloud Messaging (FCM)
+
+6. 🧑‍💼 Panel Admin
+Acceso con rol desde Firebase
+
+CRUD extendido: festivales, usuarios, looks, videos
+
+Monitor de actividad y analytics base
+
+🔴 FUNCIONALIDADES PENDIENTES DE IMPLEMENTACIÓN COMPLETA
+🌐 Integraciones Clave
+Printify / Printful (merch de outfits generados)
+
+Ticketmaster API (eventos reales)
+
+Amadeus API (vuelos + hoteles)
+
+💬 Interacción & Comunidad
+Chat en vivo durante eventos
+
+Compartir experiencias en redes sociales
+
+Sistema de gamificación (rewards por asistir, compartir, votar)
+
+🌍 Navegación y Mapa
+Mapeo en tiempo real con Leaflet o Google Maps
+
+Visualización 3D de stages usando Three.js o WebGL
+
+Posibilidad de previsualizar el recinto en 3D con AR
+
+🧠 AI Personalizada
+Recomendador de festivales y ropa basado en emociones, gustos y presupuesto
+
+Multi-idioma dinámico: Gemini + Google Translate API
+
+“Vibra Score”: sistema de afinidad evento-usuario
+
+📊 Analytics
+Panel de estadísticas para organizadores: tickets, visitas, interacciones
+
+Feed de tendencias: qué festivales están ganando tracción
+
+Análisis por país y género musical
+
+📁 SUGERENCIA DE RUTAS DE FRONTEND
+bash
+Copiar
+Editar
+/
+|-- /explore
+|-- /outfit
+|-- /festival/:id
+|-- /stream/:id
+|-- /profile
+|-- /ask-vibra
+|-- /checkout
+|-- /admin
+|-- /map
+🔐 .ENV Recomendado
+env
+Copiar
+Editar
+GOOGLE_APPLICATION_CREDENTIALS=/home/eroche/.keys/google-credentials-global.json
+VITE_FIREBASE_API_KEY=...
+MUX_TOKEN=...
+STRIPE_SECRET=...
+PRINTIFY_API_KEY=...
+TICKETMASTER_API_KEY=...
+🚀 ACCIÓN RECOMENDADA
+Activa la pestaña "Ask Vibra" + Outfit Generator esta semana como MVP.
+Luego escala a MUX, Chat en Vivo y Printify.
+

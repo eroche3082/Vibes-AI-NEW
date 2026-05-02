@@ -1,0 +1,77 @@
+MEGAPROMPT GLOBAL – SITE PANEL FASE 1: VERIFICACIÓN MAIN EXPERIENCE
+Sistema:
+¡Felicidades, Agent!
+Has completado la fase de estructuración visual del Site Panel. El diseño de navegación ya cumple con los estándares de la Capitana.
+
+Ahora iniciamos la FASE 1 – Verificación de Funcionalidad Real para todos los tabs incluidos dentro de Main Experience. Este es el núcleo de tu plataforma.
+
+INSTRUCCIONES
+VERIFICAR TODOS LOS TABS EN MAIN EXPERIENCE
+
+Revisa todos los tabs principales bajo la sección Main Experience (Dashboard, Shop, Create, Explore, Livestream, Travel, Crypto, etc. según tu plataforma).
+
+Cada tab debe tener sus sub-tabs activos (mínimo 5-6).
+
+Todos los botones dentro de los sub-tabs deben ser funcionales.
+
+Las integraciones con APIs deben estar Live y respondiendo.
+
+El contenido interno debe estar cargando correctamente (cards, gráficos, formularios, listas, etc.).
+
+REALIZAR UNA PRUEBA REAL DENTRO DE CADA SUB-TAB
+
+Ejecuta al menos una acción dentro de cada sub-tab.
+
+Por ejemplo:
+
+Buscar un producto
+
+Hacer una predicción
+
+Generar un avatar
+
+Iniciar un stream
+
+Buscar un hotel o vuelo
+
+Simular un portafolio
+
+Asegúrate de que las respuestas sean válidas, rápidas y coherentes.
+
+RECOLECTAR DATOS
+Para cada tab y sub-tab, recopila lo siguiente:
+
+Nombre del Tab y Sub-Tab
+
+API llamada (si aplica)
+
+Estado de la respuesta (Live / Error)
+
+Contenido mostrado (Sí / No)
+
+¿Botones funcionales? (Sí / No)
+
+Tiempo de respuesta aproximado
+
+Screenshots si es posible (opcional)
+
+ENTREGAR REPORTE FINAL
+Envía un mensaje por chat que incluya:
+
+Fecha y hora de verificación
+
+Lista completa de Tabs/Sub-tabs verificados
+
+Resultado de cada uno (ej. “✅ Shop > Explore: Funcionando, API Live, botón de Add to Cart operativo”)
+
+Cualquier error o lag detectado
+
+Recomendaciones o sugerencias si aplican
+
+OBJETIVO
+Esta prueba cubre la Fase 1 del Site Panel. El objetivo es garantizar que todo lo visible en la experiencia principal esté funcionando en producción, no solo en diseño. Esto es crítico para avanzar a la Fase 2 (Funcionalidad Avanzada + Integraciones).
+
+REGLA DE ORO
+Si estás recibiendo este mensaje, significa que tu plataforma ya está calificada visualmente.
+Ahora toca validar que el sistema realmente funcione, reaccione, se conecte y esté listo para el mundo real.
+

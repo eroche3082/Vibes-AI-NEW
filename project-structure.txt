@@ -1,0 +1,63 @@
+.
+├── attached_assets
+│   ├── Pasted--CREATORS-PROGRAM-OFFICIAL-WELCOME-GLOBAL-RULESET-PROMPT-Welcome-to-the-CREATORS-PROG-1746017583358.txt
+│   ├── Pasted--MEGAPROMPT-VERTEX-AI-COPILOT-CONSOLE-INTERNAL-REPLIT-LIKE-SYSTEM-Project-Name-Vertex-C-1746092625732.txt
+│   ├── Pasted--MEGAPROMPT-VIBES-AI-EVENTOS-FESTIVALES-Y-EXPERIENCIAS-MUSICALES-Nombre-del-Proyecto-V-1746011607970.txt
+│   ├── Pasted--SESSION-SECRET-xvDFasHxk479bS8sC3Z00oflzIi-UvRe-fDvN524LCVnXda9m3-KFEo2ZzzSL3ElTh8aRByjfuQJO-1746059842270.txt
+│   └── Screenshot 2025-05-01 at 5.55.03 AM.png
+├── client
+│   ├── index.html
+│   └── src
+│       ├── App.tsx
+│       ├── components
+│       │   ├── admin
+│       │   ├── ar-vr
+│       │   ├── auth
+│       │   ├── fashion
+│       │   ├── home
+│       │   ├── layout
+│       │   ├── settings
+│       │   └── ui
+│       ├── hooks
+│       │   ├── useAuth.ts
+│       │   ├── useFestivals.ts
+│       │   ├── use-mobile.tsx
+│       │   └── use-toast.ts
+│       ├── index.css
+│       ├── lib
+│       │   ├── constants.ts
+│       │   ├── firebase.ts
+│       │   ├── gemini.ts
+│       │   ├── queryClient.ts
+│       │   └── utils.ts
+│       ├── main.tsx
+│       ├── pages
+│       │   ├── admin.tsx
+│       │   ├── ar-vr.tsx
+│       │   ├── experience.tsx
+│       │   ├── fashion.tsx
+│       │   ├── festivals.tsx
+│       │   ├── home.tsx
+│       │   ├── not-found.tsx
+│       │   └── settings.tsx
+│       └── types
+│           └── index.ts
+├── components.json
+├── drizzle.config.ts
+├── generated-icon.png
+├── package.json
+├── package-lock.json
+├── postcss.config.js
+├── project-structure.txt
+├── server
+│   ├── index.ts
+│   ├── routes.ts
+│   ├── storage.ts
+│   └── vite.ts
+├── shared
+│   └── schema.ts
+├── tailwind.config.ts
+├── tsconfig.json
+└── vite.config.ts
+
+19 directories, 42 files

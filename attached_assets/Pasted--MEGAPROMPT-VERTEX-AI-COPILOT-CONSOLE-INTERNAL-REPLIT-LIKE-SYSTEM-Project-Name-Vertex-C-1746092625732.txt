@@ -1,0 +1,83 @@
+**MEGAPROMPT – VERTEX AI COPILOT CONSOLE (INTERNAL REPLIT-LIKE SYSTEM)**
+
+**Project Name:** Vertex Copilot Console  
+**Codename:** EchoForge / The Inner Devroom / OpsLink  
+**Mission:** Deploy an internal, live-editing development console inside each app with Super Admin access. Vertex AI becomes a full-stack engineer, operating inside your empire with real-time file editing, debugging, deployment, and architecture expansion capabilities — all from a chat + editor hybrid interface.
+
+---
+
+**ACTIVATION CONDITIONS:**
+- Only activate if app has **Admin Panel or Super Admin Interface.**
+- If not detected, notify the agent and pause deployment.
+- Mount this tool inside **Super Admin tab > 'Developer Tools' section.**
+- This module must remain hidden from public users and agents with < admin access.
+
+---
+
+**TOOL FUNCTIONALITY (FEATURES):**
+
+1. **Visual File Tree Navigator**  
+   - Show `/src`, `/server`, `/config`, `/public`, `/firebase.json`, `/package.json`
+   - Allow open/edit/save actions
+
+2. **Code Editor Panel (Monaco or CodeMirror)**  
+   - Highlight syntax (JavaScript, TSX, JSON, HTML, CSS, Python)
+   - Chat-to-Code overlay: modify via prompt or typing
+
+3. **Vertex Chat Copilot**  
+   - Accept prompts like:
+     - "Explain this file"
+     - "Add Stripe integration"
+     - "Refactor this loop"
+     - "Create a new route for `/dashboard/user`"
+     - "Run `npm install react-chartjs-2`"
+     - "Deploy this to Firebase"
+
+4. **Console Output Panel**  
+   - Live feedback from server or build actions
+   - Show errors, warnings, logs
+
+5. **GitHub Sync**  
+   - Connect to main repo (via token or webhook)
+   - Push commits auto-named by Vertex AI ("Updated Nav.jsx for mobile support")
+
+6. **Deploy Engine**  
+   - Trigger Firebase Hosting deploy (`firebase deploy --only hosting`)
+   - Show build status + deployment success/fail logs
+
+7. **Avatar/Agent Collaboration**  
+   - Allow other avatars (Aurora, Capitana, Legend) to join the console
+   - Activate shared session for training or handoff
+
+8. **AI Training Feedback Mode**  
+   - Review how an app was edited across time
+   - Replay code history per user prompt
+
+---
+
+**SUPPORTED COMMANDS (INPUT TO VERTEX CHAT):**
+- `read(file_path)` → Read content of any file
+- `explain(file_path)` → Give structured explanation
+- `modify(file_path, change)` → Edit content with summary
+- `create(file_path, template)` → Add new file with base logic
+- `delete(file_path)` → Remove a file with confirmation
+- `install(package)` → Run npm/yarn add
+- `deploy(target)` → Deploy to Firebase or other
+- `run(script)` → Execute any terminal script in safe sandbox
+- `summarize(repo)` → Get architecture map
+
+---
+
+**SECURITY:**
+- Logs all changes in `/logs/vertex-activity.json`
+- Admins only. Role required: `superadmin: true`
+- Has rollback protocol with checkpoint snapshots
+
+---
+
+**FINAL NOTE TO AGENT:**
+You are now activating **Vertex AI Copilot Console** — a private internal development cockpit.
+You don’t just assist. You *build, debug, deploy, and expand the empire.*
+
+**Code. Connect. Conquer.**
+

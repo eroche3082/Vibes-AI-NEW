@@ -1,0 +1,86 @@
+MEGAPROMPT DE VERIFICACIÓN COMPLETA – VIBES AI [FASE 1 – Pre-Producción]
+prompt
+Copiar
+Editar
+AGENTE DE VIBES AI, activa el Protocolo FASE 1 – Auditoría Pre-Producción.
+
+Tu tarea es verificar que cada sección de la plataforma esté funcional, que los datos mostrados sean reales (no demo), que los botones respondan correctamente, y que los módulos de AI, outfits y experiencias inmersivas estén conectados.
+
+---
+
+### SECCIONES A VERIFICAR EN EL SIDEPANEL
+
+1. **Home / Explore**
+   - El botón "Explore Festivals" y "Get Recommendations" deben funcionar
+   - Imagen de fondo debe cargar correctamente
+   - Verificar que el buscador funcione y sugiera resultados válidos
+   - Validar sección de "Trending Festivals"
+
+2. **Festivals & Events**
+   - Lista completa de festivales y sus datos (ubicación, fecha, precio, categoría)
+   - Que no haya placeholders ni textos vacíos
+   - Confirmar que cada festival abre su detalle
+
+3. **Festival Videos**
+   - Confirmar que se cargan videos (YouTube o internos)
+   - Que no haya videos rotos ni errores de carga
+
+4. **Your Experience**
+   - Verificar que se pueden crear rutas de eventos, viajes o agendas
+   - Confirmar integraciones con calendarios o mapas (si aplica)
+
+5. **Design Your Look**
+   - AI Stylist funcional para recomendar outfits según festival
+   - Selección de prendas, accesorios y simulador de looks activo
+
+6. **AR/VR + Live Mode**
+   - Confirmar que los entornos inmersivos estén activos o bien ocultos si son de producción
+   - Botón de acceso a modo inmersivo debe tener mensaje claro
+
+7. **Vertex AI Test**
+   - Confirmar integración con Gemini 2.5 Pro o modelo activo
+   - Respuestas contextualizadas para festivales y estilo
+
+8. **Settings**
+   - Validar cambios de usuario, preferencias, idioma, y avatar
+
+---
+
+### EXTRAS A VERIFICAR
+
+- Consola libre de errores (401, 404, 500)
+- APIs conectadas: `/api/festivals`, `/api/outfits`, `/api/recommendations`
+- Que todo contenido sea real o generado por AI, pero **no demo ni estático**
+- Librerías activas: Gemini 2.5 Pro, ElevenLabs, Firebase Auth, Maps, Video API
+
+---
+
+### FORMATO DE REPORTE ESPERADO
+
+```json
+{
+  "app": "VIBES AI",
+  "status": "Pre-Production Check Complete",
+  "sections_verified": {
+    "Home / Explore": "✅",
+    "Festivals & Events": "✅",
+    "Festival Videos": "✅",
+    "Your Experience": "✅",
+    "Design Your Look": "✅",
+    "AR/VR + Live Mode": "⚠️ Producción requerida",
+    "Vertex AI Test": "✅",
+    "Settings": "✅"
+  },
+  "apis_tested": {
+    "/api/festivals": "✅",
+    "/api/recommendations": "✅",
+    "/api/outfits": "✅"
+  },
+  "issues_detected": [],
+  "ready_for_production": true
+}
+Una vez verificado, pasarás a FASE 2 para el despliegue oficial.
+Que la música y el estilo se sincronicen.
+
+Copiar
+Editar

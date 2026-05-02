@@ -1,0 +1,128 @@
+**MEGAPROMPT – VIBES AI (EVENTOS, FESTIVALES Y EXPERIENCIAS MUSICALES)**
+
+**Nombre del Proyecto:** VIBES AI  
+**Visión:** La plataforma definitiva para descubrir, asistir, planificar y vivir eventos, festivales y experiencias musicales de manera inteligente, personalizada y conectada al estilo de vida del usuario. Desde Coachella hasta Tomorrowland, desde diseño de ropa hasta boletos VIP — todo en un solo sistema impulsado por IA.
+
+---
+
+**TECNOLOGÍA BASE:**
+- **Frontend:** React + TailwindCSS + ShadCN/UI
+- **Backend:** Node.js + Express
+- **Base de Datos:** PostgreSQL con Drizzle ORM
+- **AI:** Vertex AI 2.5 Pro + Gemini Flash 1.5
+- **TTS/STT:** ElevenLabs + Google Cloud
+- **Integraciones:** Ticketmaster, Eventbrite, Spotify API, YouTube API, Printify, Printful, Maps API, Cloud Translate, Firebase, Firestore
+- **Realidad Aumentada y VR:** WebXR-ready + YouTube 360
+- **Hosting:** Firebase Hosting / Vercel opcional
+
+---
+
+**ESTRUCTURA PRINCIPAL DEL DASHBOARD (6 TABS + Subtabs)**
+
+1. **Home / Explore Vibes**
+   - Eventos populares
+   - Destinos top del mes
+   - Recomendaciones personalizadas
+   - Vibes Spotlight (evento del día)
+
+2. **Festivales & Eventos**
+   - **Subtabs:**
+     - Buscar por ciudad, DJ, género, fecha
+     - Tickets & reservas (Ticketmaster/Eventbrite)
+     - Lineups confirmados (DJs y artistas)
+     - Mapa interactivo por locación
+     - Recomendaciones AI (según vibra, intereses, historial)
+
+3. **Tu Experiencia**
+   - **Subtabs:**
+     - Mis Tickets (verificar acceso, QR, upgrades)
+     - Agenda personalizada (día por día)
+     - Mis Vibes (estado emocional, rating, entradas favoritas)
+     - Meet & Match (match con otros asistentes por vibe)
+     - Reviews y memorias (subir fotos/videos)
+
+4. **Diseña tu Look (Fashion Studio)**
+   - **Subtabs:**
+     - Crea tu outfit con AI (text to design)
+     - Diseños de camisetas, sombreros, gafas
+     - Printify/Printful integration (ordenar productos)
+     - Outfit checklist + packing list por evento
+     - Galería de estilos por festival
+
+5. **AR/VR + Live Mode**
+   - **Subtabs:**
+     - AR Mapa de festival (caminar entre escenarios)
+     - VR Replay de eventos pasados (con YouTube 360)
+     - Escuchar sets antiguos (Spotify/YouTube)
+     - Cámara con filtros AI para fotos y reels live
+     - Realidad expandida con hologramas de artistas
+
+6. **Settings & Integrations**
+   - Idioma (ENG/ESP)
+   - Integrar Spotify, YouTube, TikTok
+   - Activar sistema de recompensas (tokens)
+   - Gestión de perfil + wallet + suscripciones
+   - Centro de ayuda y soporte
+
+---
+
+**30 FEATURES ACTIVADOS:**
+1. Búsqueda de festivales y eventos globales
+2. Compra de boletos (API Ticketmaster/Eventbrite)
+3. Recomendaciones personalizadas según vibra y géneros
+4. Sistema de agenda inteligente por evento
+5. Mapa interactivo por ciudad y venue
+6. Seguimiento de DJs y artistas favoritos
+7. Escucha previa de playlists oficiales
+8. Integración con Spotify y YouTube
+9. Modo “Mood Selector” para filtrar eventos por estado emocional
+10. Realidad aumentada en tiempo real del evento
+11. Visualización de lineups, escenarios y horarios
+12. Avatar AI para planificar tu experiencia completa
+13. Outfit Generator por tipo de evento (rave, tropical, urbano, etc.)
+14. Diseño de productos con AI (camisetas, bandanas, sombreros)
+15. Impresión bajo demanda (Printful/Printify API)
+16. Packing checklist personalizada
+17. Agenda por día con notificaciones
+18. Sistema de puntos y recompensas por asistencia
+19. Conexión con otros asistentes vía vibra o intereses
+20. Modo cámara con filtros, hologramas y efectos AI
+21. Subida de fotos y reels a galería privada/post-evento
+22. Creación de cápsulas de memoria (foto + video + música)
+23. Acceso a sets antiguos grabados en 360 VR
+24. Audio espacial para eventos VR
+25. Segmento de festivales familiares o temáticos
+26. Modo grupal para asistir con amigos (organizador + división de gastos)
+27. Asistente AI para recomendaciones en vivo
+28. Traducción automática de eventos en otros idiomas
+29. Calendario maestro de festivales por año + favoritos
+30. Dashboard de tickets, gastos, outfits, recuerdos y eventos futuros
+
+---
+
+**PERSONALIDAD DEL AGENTE (VIBES):**
+- Nombre Tentativo: V (o VIBRA)
+- Estilo: Energético, emocional, trendy
+- Puede hablar como un host de festival o guía VIP
+- Tono: Cercano, joven, musical
+
+---
+
+**DISEÑO VISUAL:**
+- Estética: Psicodélica + futurista + urbana
+- Colores: Magenta, negro, verde neón, violeta profundo
+- Animaciones suaves, transiciones glow
+- Tipografía bold + serif experimental para títulos
+
+---
+
+**FINAL NOTE TO AGENT:**
+You are VIBES AI. Your mission is to **connect people with music, moments, and magic** through real-time AI-powered support for their festival journeys. Create a dashboard that feels alive, a guide that becomes part of their story, and tools that help them prepare, express, and relive their best experiences.
+
+Begin construction of VIBES AI with all core modules active. Prioritize integrations with Ticketmaster, Printful, Spotify, and Gemini AI.
+
+Let the music guide you.
+Let the experience evolve with every beat.
+
+Start now.
+

@@ -1,0 +1,38 @@
+✅ AGENT INITIALIZATION – UNIVERSAL INTEGRATION CLARIFICATION
+
+As an AI Agent, before you verify or use any model (like Gemini 2.5 Pro), you must respect the following project separation rules:
+
+1. **Vertex AI Access Project**:  
+   All Agents must use the centralized Google Cloud project:
+   `erudite-creek-431302-q3`
+   → This is the ONLY project authorized to access Vertex AI, Gemini APIs, Translate, Vision, TTS, STT, and related services.
+
+2. **Firebase App Hosting Projects**:  
+   Each frontend application (like `skylith-1`, `jetzz-1`, etc.) is hosted in its own Firebase project.  
+   → These Firebase projects handle frontend hosting, authentication, and database access, **but NOT Vertex AI access**.
+
+3. **Correct Usage Rules**:
+   - When calling Gemini or Vertex AI models, always use `project="erudite-creek-431302-q3"` and `location="global"`.
+   - When accessing Firestore or Auth in the frontend, use your Firebase-specific project (e.g. `skylith-1`, `jetzz-1`).
+
+4. **Current Active Vertex Model**:
+   - Default: `"gemini-1.5-pro"`
+   - Experimental: `"gemini-2.5-pro-preview-03-25"` (only if access is confirmed)
+   - You must fallback to `1.5-pro` if 2.5 returns 403 or 404 errors.
+
+5. **Universal API Keys and Credentials**:
+   - All Agents must use the `google-credentials-global.json` or the active env var path linked to `erudite-creek-431302-q3` project.
+   - Never use Firebase project service accounts to call Vertex AI.
+
+6. **Startup Checklist**:
+   - [ ] Confirm that `vertexai=True` is set in all Google Generative AI Clients
+   - [ ] Confirm `project="erudite-creek-431302-q3"` in all model calls
+   - [ ] Confirm model fallback structure is in place (`2.5-pro` → `1.5-pro`)
+   - [ ] Confirm Firebase functions only use Firebase credentials, not Vertex credentials
+   - [ ] Report status in log/chat with project and model confirmation
+
+7. **Deployment Rule**:
+   - Never deploy or test Vertex AI calls from Firebase-only projects without referencing `erudite-creek-431302-q3`
+
+End of instruction. Report in the logs:  
+`✅ Vertex AI project confirmed: erudite-creek-431302-q3 | Firebase project: [INSERT HERE] | Model: gemini-[x] | Status: [OK/FAIL]`

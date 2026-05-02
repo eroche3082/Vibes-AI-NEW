@@ -1,0 +1,247 @@
+INFORME ESTRUCTURAL COMPLETO: JetZZ AI Travel Platform
+1. ÁRBOL DE ARCHIVOS DEL PROYECTO (TREE MAP)
+📁 JetZZ/
+├── 📁 attached_assets/ - Recursos adjuntos para el proyecto
+├── 📁 client/ - Frontend de la aplicación
+│   ├── 📁 src/
+│   │   ├── 📁 components/
+│   │   │   ├── 📁 auth/ - Componentes de autenticación
+│   │   │   │   └── 📄 AuthProvider.tsx ✅
+│   │   │   ├── 📁 layout/ - Componentes de estructura
+│   │   │   │   ├── 📄 MainLayout.tsx ✅
+│   │   │   │   ├── 📄 NewLayout.tsx ✅ (Nueva implementación)
+│   │   │   │   └── 📄 NewSidebar.tsx ⚠️ (Problema de anidamiento DOM)
+│   │   │   ├── 📁 system/ - Componentes del sistema
+│   │   │   │   └── 📄 FeatureVerifier.tsx ✅
+│   │   │   └── 📁 ui/ - Componentes de interfaz (shadcn)
+│   │   ├── 📁 lib/ - Utilidades y librerías
+│   │   │   ├── 📄 queryClient.ts ✅
+│   │   │   └── 📄 routes.ts ✅
+│   │   ├── 📁 pages/ - Páginas de la aplicación
+│   │   │   ├── 📄 AITools.tsx ✅
+│   │   │   ├── 📄 Admin.tsx ✅
+│   │   │   ├── 📄 Booking.tsx ✅
+│   │   │   ├── 📄 DataScience.tsx ✅
+│   │   │   ├── 📄 DestinationDetails.tsx ✅
+│   │   │   ├── 📄 EnvironmentalInfo.tsx ✅
+│   │   │   ├── 📄 Explore.tsx ✅
+│   │   │   ├── 📄 Groups.tsx ✅
+│   │   │   ├── 📄 Home.tsx ✅
+│   │   │   ├── 📄 InTrip.tsx ✅
+│   │   │   ├── 📄 Inspiration.tsx ✅
+│   │   │   ├── 📄 JetZZStyle.tsx ⚠️ (Beta)
+│   │   │   ├── 📄 LLMAuditor.tsx ✅
+│   │   │   ├── 📄 Login.tsx ✅
+│   │   │   ├── 📄 MyJourneys.tsx ✅
+│   │   │   ├── 📄 Onboarding.tsx ✅
+│   │   │   ├── 📄 Planning.tsx ✅
+│   │   │   ├── 📄 PostTrip.tsx ✅
+│   │   │   ├── 📄 PreTrip.tsx ✅
+│   │   │   ├── 📄 Rewards.tsx ✅
+│   │   │   ├── 📄 RoadTrip.tsx ✅
+│   │   │   ├── 📄 Settings.tsx ✅
+│   │   │   ├── 📄 Signup.tsx ✅
+│   │   │   ├── 📄 SystemStatus.tsx ✅
+│   │   │   ├── 📄 SystemVerification.tsx ✅ (Nueva implementación)
+│   │   │   ├── 📄 TranslationTool.tsx ✅
+│   │   │   ├── 📄 TravelAssistant.tsx ✅
+│   │   │   ├── 📄 Videos.tsx ✅
+│   │   │   └── 📄 not-found.tsx ✅
+│   │   └── 📄 App.tsx ✅
+├── 📁 server/ - Backend de la aplicación
+│   ├── 📁 routes/ - Controladores de rutas API
+│   │   ├── 📄 festivals.ts ✅
+│   │   ├── 📄 notifications.ts ✅
+│   │   ├── 📄 qr.ts ✅
+│   │   └── 📄 system.ts ✅
+│   ├── 📁 services/ - Servicios del backend
+│   │   ├── 📄 amadeusService.ts ✅
+│   │   ├── 📄 emailService.ts ✅
+│   │   ├── 📄 festivalService.ts ✅
+│   │   ├── 📄 geminiService.ts ✅
+│   │   ├── 📄 googleMapsService.ts ✅
+│   │   ├── 📄 qrService.ts ✅
+│   │   └── 📄 weatherService.ts ✅
+│   ├── 📄 db.ts ✅
+│   ├── 📄 index.ts ✅
+│   ├── 📄 routes.ts ✅
+│   ├── 📄 storage.ts ✅
+│   └── 📄 vite.ts ✅
+├── 📁 shared/ - Código compartido entre cliente y servidor
+│   └── 📄 schema.ts ✅
+└── 📄 Archivos de configuración (.env, package.json, etc.) ✅
+2. ESTRUCTURA DE NAVEGACIÓN Y PESTAÑAS UI
+Barra Lateral Principal (Sidebar)
+📊 MAIN EXPERIENCE
+├── 🏠 Dashboard ✅
+├── 🧭 Explore & Book ✅
+├── 👥 Travel Groups ✅
+├── 🗺️ My Journeys ✅
+├── 🎨 JetStyle Studio ⚠️ (Beta)
+└── 🎵 Events & Music Festivals ✅
+🤖 AI INTELLIGENCE
+├── 🤖 Jet Concierge ✅
+├── 🛠️ AI Travel Tools ✅
+├── 👚 Outfit & Packing Assistant ✅
+├── ⚖️ AI Legal Assistant ⚠️ (Beta)
+└── 📄 Document Vision AI ✅
+👤 USER INTERACTIONS
+├── ⭐ JetPoints & Rewards ✅
+├── 👤 Profile & Membership ✅
+├── ⚙️ Settings ✅
+├── 🔔 Notifications & Alerts ✅
+└── 🔒 QR Code Generator ✅
+🎮 MULTIMEDIA & EXPERIENCE
+├── 🎬 Travel Videos ✅
+├── 📦 3D Lounge ⚠️ (Beta)
+├── 👓 Virtual Reality Mode ⚠️ (Beta)
+└── 📤 WebXR Travel Rooms ⚠️ (Beta)
+Mapeo de Rutas Principales
+/ → Home.tsx ✅
+/dashboard → Home.tsx ✅
+/explore → Explore.tsx ✅
+/groups → Groups.tsx ✅
+/trips → MyJourneys.tsx ✅
+/journeys → MyJourneys.tsx ✅
+/style-studio → JetZZStyle.tsx ⚠️ (Beta)
+/style → JetZZStyle.tsx ⚠️ (Beta)
+/festivals → Explore.tsx ✅
+/concierge → TravelAssistant.tsx ✅
+/assistant → TravelAssistant.tsx ✅
+/ai-tools → AITools.tsx ✅
+/packing → Planning.tsx ✅
+/legal → LLMAuditor.tsx ⚠️ (Beta)
+/vision → SystemStatus.tsx ✅
+/jetpoints → Rewards.tsx ✅
+/rewards → Rewards.tsx ✅
+/profile → Settings.tsx ✅
+/settings → Settings.tsx ✅
+/notifications → SystemStatus.tsx ✅
+/videos → Videos.tsx ✅
+/3d-lounge → Videos.tsx ⚠️ (Beta)
+/vr-mode → Videos.tsx ⚠️ (Beta)
+/webxr → Videos.tsx ⚠️ (Beta)
+/system-verification → SystemVerification.tsx ✅
+3. API ENDPOINTS Y ESTADO
+Rutas API Funcionales
+GET /api/system/integrations ✅ - Verifica el estado de servicios externos
+GET /api/system/features ✅ - Obtiene el estado de características
+GET /api/system/routes ✅ - Verifica las rutas de la aplicación
+GET /api/system/mobile ✅ - Verifica la responsividad móvil
+GET /api/system/performance ✅ - Obtiene métricas de rendimiento
+GET /api/system/report ✅ - Genera informe completo del sistema
+GET /api/qr/generate ✅ - Genera códigos QR
+POST /api/notifications/send ✅ - Envía notificaciones
+GET /api/festivals/search ✅ - Busca festivales
+Rutas Reportadas con Problemas
+GET /profile/personal-info ❌ - Error 404
+4. INTEGRACIONES EXTERNAS
+Servicios Conectados
+🧠 Gemini AI ✅ (Modelo activo: gemini-2.5-pro-preview-03-25)
+🔥 Firebase Auth ✅
+✈️ Amadeus API ✅
+💳 Stripe Payments ✅
+🎬 MUX Video API ✅
+📧 SendGrid Email ✅
+🗺️ Google Maps ✅
+🌤️ Weather API ✅
+🌎 Translation API ✅
+⌚ Time Zone API ✅
+🌫️ Air Quality API ✅
+👁️ Vision AI ✅
+🎙️ Speech-to-Text ✅
+🔊 Text-to-Speech ✅
+📝 Natural Language ✅
+📺 YouTube API ✅
+⚖️ LLM Auditor ✅
+📊 Data Science ✅
+5. ESTADO GENERAL DE CARACTERÍSTICAS
+Características Principales
+Dashboard ✅
+Explore & Book ✅
+Travel Groups ✅
+My Journeys ✅
+JetStyle Studio ⚠️ (Beta)
+Events & Music Festivals ✅
+Características IA
+Jet Concierge (Chat Assistant) ✅
+AI Travel Tools ✅
+Outfit & Packing Assistant ✅
+AI Legal & Contract Assistant ⚠️ (Incompleto)
+Document Vision AI ✅
+Interacciones de Usuario
+JetPoints & Rewards ✅
+Profile & Membership ⚠️ (Ruta personal-info error 404)
+Settings ✅
+Notifications & Alerts ✅
+QR Code Generator ✅
+Multimedia y Experiencia
+Travel Videos ✅
+3D Lounge ⚠️ (Incompleto)
+Virtual Reality Mode ⚠️ (Incompleto)
+WebXR Travel Rooms ⚠️ (Incompleto)
+Sistemas Críticos
+Gemini 2.5 Pro ✅
+Amadeus API ✅
+Stripe Payment ✅
+Itinerary Generator ✅
+QR Code Generator ✅
+Chat AI System ✅
+Packing List Generator ✅
+Trip Vote System ✅
+Emergency Mode ⚠️ (Incompleto)
+Currency Converter ✅
+Voice Interface ⚠️ (Incompleto)
+6. PROBLEMAS DETECTADOS
+⚠️ Problema de Anidamiento DOM: El componente NewSidebar.tsx tiene un error de anidamiento de elementos <a> dentro de otros elementos <a>, lo que causa advertencias en la consola.
+
+⚠️ Ruta 404: La ruta /profile/personal-info está reportada como error 404 según la verificación de rutas.
+
+⚠️ UI Móvil: Hay un problema de desbordamiento (overflow) en el componente de chat en la vista móvil (768px).
+
+⚠️ Características Beta/Incompletas:
+
+JetStyle Studio
+AI Legal Assistant
+3D Lounge
+Virtual Reality Mode
+WebXR Travel Rooms
+Emergency Mode
+Voice Interface
+7. RECOMENDACIONES DE OPTIMIZACIÓN
+Reorganización Propuesta
+Optimización de Categorías:
+
+Combinar "JetPoints" y "Profile" en una sola sección "Mi Cuenta"
+Agrupar todas las herramientas de IA en una sola sección con submenús
+Convertir las características Beta en una sección "Labs" o "Experimental"
+Estructura de Rutas:
+
+Establecer un patrón de rutas consistente (por ejemplo: /user/profile en lugar de /profile)
+Corregir rutas duplicadas (actualmente hay rutas alternas que apuntan al mismo componente)
+Restructuración de Componentes:
+
+Corregir el componente NewSidebar.tsx para evitar el anidamiento de elementos <a>
+Implementar un componente de link personalizado que resuelva el problema de anidamiento
+Convertir los componentes Beta en módulos que indiquen claramente su estado de desarrollo
+Priorización de Características:
+
+Centrarse en completar primero las características críticas incompletas (Emergency Mode)
+Dejar las características multimedia avanzadas (3D, VR) en una fase posterior
+8. SUGERENCIAS PARA DESPLIEGUE
+Preparación de Preproducción:
+
+Corregir los errores críticos identificados
+Establecer un conjunto mínimo viable de características para la versión inicial
+Ocultar temporalmente las funciones beta o marcarlas claramente como "próximamente"
+Pruebas por Fases:
+
+Fase 1: Funcionalidades básicas de viaje (búsqueda, reserva)
+Fase 2: Características de IA y personalización
+Fase 3: Funcionalidades sociales y multimedia
+Versiones Graduales:
+
+v1.0: Experiencia principal + IA básica
+v1.5: Grupos y características sociales
+v2.0: Experiencias multimedia y VR
+Este informe proporciona una visión completa del estado actual de la aplicación JetZZ y ofrece recomendaciones para su optimización y despliegue. Con las correcciones adecuadas, la plataforma tiene potencial para ofrecer una experiencia de viaje revolucionaria impulsada por IA.
