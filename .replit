@@ -9,7 +9,7 @@ packages = ["tree", "jq"]
 [deployment]
 deploymentTarget = "autoscale"
 build = ["npm", "run", "build"]
-run = ["npm", "run", "start"]
+run = ["node", "./dist/index.cjs"]
 
 [[ports]]
 localPort = 5000
@@ -54,4 +54,5 @@ task = "shell.exec"
 args = "echo \"✅ Stripe setup complete! Visit /stripe-health for dashboard\""
 
 [agent]
-integrations = ["firebase_barebones_javascript==1.0.0", "javascript_gemini==1.0.0"]
+integrations = ["firebase_barebones_javascript:1.0.0", "javascript_gemini:1.0.0"]
+stack = "FULLSTACK_JS"
