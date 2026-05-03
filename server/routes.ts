@@ -480,7 +480,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/vertex-ai/generate", async (req: Request, res: Response) => {
+  app.post("/api/vertex-ai/generate", requireAuth, async (req: Request, res: Response) => {
     try {
       const { prompt } = req.body;
 
@@ -501,7 +501,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Special endpoint for Vertex AI messages
-  app.post("/api/ai/vertex/message", async (req: Request, res: Response) => {
+  app.post("/api/ai/vertex/message", requireAuth, async (req: Request, res: Response) => {
     // Configure a timeout to avoid long waits
     const TIMEOUT_MS = 5000; // 5 seconds maximum
     let timeoutId: NodeJS.Timeout | null = null;
@@ -587,7 +587,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Endpoint for generating outfit designs
-  app.post("/api/ai/vertex/outfit", async (req: Request, res: Response) => {
+  app.post("/api/ai/vertex/outfit", requireAuth, async (req: Request, res: Response) => {
     // Configure a timeout to avoid long waits
     const TIMEOUT_MS = 8000; // 8 seconds maximum
     let timeoutId: NodeJS.Timeout | null = null;
@@ -800,7 +800,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Endpoint for generating image prompts
-  app.post("/api/ai/vertex/image-prompt", async (req: Request, res: Response) => {
+  app.post("/api/ai/vertex/image-prompt", requireAuth, async (req: Request, res: Response) => {
     try {
       const { description } = req.body;
 
@@ -826,7 +826,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Endpoint for generating festival weather recommendations using RapidAPI for real weather data
-  app.post("/api/ai/weather-recommendations", async (req: Request, res: Response) => {
+  app.post("/api/ai/weather-recommendations", requireAuth, async (req: Request, res: Response) => {
     try {
       const { festival, location, dates } = req.body;
 
@@ -917,7 +917,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Endpoint for searching festival videos from YouTube
-  app.get("/api/youtube/search", async (req: Request, res: Response) => {
+  app.get("/api/youtube/search", requireAuth, async (req: Request, res: Response) => {
     try {
       const query = req.query.q as string;
       const maxResults = parseInt(req.query.max as string || '5');
@@ -944,7 +944,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Endpoint for analyzing festival images
-  app.post("/api/vision/analyze-image", async (req: Request, res: Response) => {
+  app.post("/api/vision/analyze-image", requireAuth, async (req: Request, res: Response) => {
     try {
       const { imageUrl } = req.body;
 
@@ -988,7 +988,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Endpoint for text-to-speech conversion
-  app.post("/api/text-to-speech", async (req: Request, res: Response) => {
+  app.post("/api/text-to-speech", requireAuth, async (req: Request, res: Response) => {
     try {
       const { text, voice, languageCode, gender } = req.body;
 
@@ -1038,7 +1038,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Endpoint for speech-to-text conversion
-  app.post("/api/speech-to-text", async (req: Request, res: Response) => {
+  app.post("/api/speech-to-text", requireAuth, async (req: Request, res: Response) => {
     try {
       const { audioContent, languageCode, sampleRateHertz } = req.body;
 
@@ -1082,7 +1082,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Vibra AI Chat endpoints
-  app.post("/api/vibra-chat/message", async (req: Request, res: Response) => {
+  app.post("/api/vibra-chat/message", requireAuth, async (req: Request, res: Response) => {
     try {
       await handleChatMessage(req, res);
     } catch (error) {
@@ -1429,7 +1429,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // RapidAPI endpoints
-  app.get("/api/rapid/test", async (req: Request, res: Response) => {
+  app.get("/api/rapid/test", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const result = await rapidApiService.testConnection();
       res.json(result);
@@ -1442,7 +1442,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/rapid/music-events", async (req: Request, res: Response) => {
+  app.get("/api/rapid/music-events", requireAuth, async (req: Request, res: Response) => {
     try {
       const { city, countryCode } = req.query;
 
@@ -1460,7 +1460,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/rapid/hotels", async (req: Request, res: Response) => {
+  app.get("/api/rapid/hotels", requireAuth, async (req: Request, res: Response) => {
     try {
       const { location, checkIn, checkOut, adults } = req.query;
 
@@ -1483,7 +1483,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/rapid/weather", async (req: Request, res: Response) => {
+  app.get("/api/rapid/weather", requireAuth, async (req: Request, res: Response) => {
     try {
       const { city } = req.query;
 
@@ -1501,7 +1501,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/rapid/flights", async (req: Request, res: Response) => {
+  app.get("/api/rapid/flights", requireAuth, async (req: Request, res: Response) => {
     try {
       const { origin, destination, date } = req.query;
 
@@ -1523,7 +1523,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/rapid/festival-info", async (req: Request, res: Response) => {
+  app.get("/api/rapid/festival-info", requireAuth, async (req: Request, res: Response) => {
     try {
       const { name } = req.query;
 
@@ -1541,7 +1541,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/rapid/fashion", async (req: Request, res: Response) => {
+  app.post("/api/rapid/fashion", requireAuth, async (req: Request, res: Response) => {
     try {
       const { eventType, season, style } = req.body;
 
@@ -1560,7 +1560,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Perplexity AI API endpoint
-  app.post("/api/rapid/perplexity", async (req: Request, res: Response) => {
+  app.post("/api/rapid/perplexity", requireAuth, async (req: Request, res: Response) => {
     try {
       const { content } = req.body;
 
@@ -1579,7 +1579,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Real-time Events Search API endpoint
-  app.get("/api/rapid/event-details", async (req: Request, res: Response) => {
+  app.get("/api/rapid/event-details", requireAuth, async (req: Request, res: Response) => {
     try {
       const { event_id } = req.query;
 
@@ -1599,7 +1599,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Printify API endpoints
 
-  app.get("/api/printify/shops", async (req: Request, res: Response) => {
+  app.get("/api/printify/shops", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const shops = await printifyService.getShops();
       res.json(shops);
@@ -1611,7 +1611,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/printify/test", async (req: Request, res: Response) => {
+  app.get("/api/printify/test", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const result = await printifyService.testConnection();
       res.json(result);
@@ -1623,7 +1623,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/printify/products/:shopId", async (req: Request, res: Response) => {
+  app.get("/api/printify/products/:shopId", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const { shopId } = req.params;
 
@@ -1641,7 +1641,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/printify/blueprints", async (req: Request, res: Response) => {
+  app.get("/api/printify/blueprints", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const blueprints = await printifyService.getBlueprints();
       res.json(blueprints);
@@ -1653,7 +1653,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/printify/products/:shopId", async (req: Request, res: Response) => {
+  app.post("/api/printify/products/:shopId", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const { shopId } = req.params;
       const { festivalName, designImageUrl, productType, description } = req.body;
