@@ -8,6 +8,7 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   email: text("email").notNull().unique(),
+  firebaseUid: text("firebase_uid").unique(),
   displayName: text("display_name"),
   profileImage: text("profile_image"),
   bio: text("bio"),

@@ -87,6 +87,17 @@ export const getCurrentUser = (): User | null => {
   return auth.currentUser;
 };
 
+// Get the current user's Firebase ID token for server-side authentication
+export const getAuthToken = async (): Promise<string | null> => {
+  const user = auth.currentUser;
+  if (!user) return null;
+  try {
+    return await user.getIdToken();
+  } catch {
+    return null;
+  }
+};
+
 // Listen to auth state changes
 export const onAuthChange = (callback: (user: User | null) => void) => {
   return onAuthStateChanged(auth, callback);

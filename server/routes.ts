@@ -1,6 +1,7 @@
 import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { requireAuth, requireAdmin, requireSelf, resolveAuthUser } from "./auth";
 import { insertFestivalSchema, insertUserSchema, insertTicketSchema, insertDesignSchema, insertExperienceSchema, insertVideoSchema, insertPaymentSchema, insertProductSchema, insertMapLocationSchema } from "@shared/schema";
 import { z } from "zod";
 import Stripe from "stripe";
@@ -68,7 +69,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/festivals", async (req: Request, res: Response) => {
+  app.post("/api/festivals", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const festivalData = insertFestivalSchema.parse(req.body);
       const festival = await storage.createFestival(festivalData);
@@ -78,6 +79,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid festival data", errors: error.errors });
       }
       res.status(500).json({ message: "Error creating festival" });
+    }
+  });
+
+  // Auth account-linking route: safely binds a verified Firebase UID to an
+  // existing DB user record by matching on the verified email claim.
+  // Only succeeds when emailVerified is true to prevent account takeover.
+  app.post("/api/auth/link", requireAuth, async (req: Request, res: Response) => {
+    try {
+      const firebaseUser = req.firebaseUser!;
+
+      if (!firebaseUser.emailVerified) {
+        return res.status(403).json({ message: "Email verification required before linking account" });
+      }
+
+      const email = firebaseUser.email;
+      if (!email) {
+        return res.status(400).json({ message: "Firebase account has no email address" });
+      }
+
+      let dbUser = await storage.getUserByFirebaseUid(firebaseUser.uid);
+      if (dbUser) {
+        return res.json({ id: dbUser.id, email: dbUser.email, linked: true });
+      }
+
+      dbUser = await storage.getUserByEmail(email);
+      if (!dbUser) {
+        return res.status(404).json({ message: "No existing account found for this email address" });
+      }
+
+      if (dbUser.firebaseUid !== null && dbUser.firebaseUid !== firebaseUser.uid) {
+        return res.status(409).json({ message: "This account is already linked to a different Firebase identity" });
+      }
+
+      dbUser = await storage.updateUserFirebaseUid(dbUser.id, firebaseUser.uid);
+      return res.json({ id: dbUser.id, email: dbUser.email, linked: true });
+    } catch (error) {
+      res.status(500).json({ message: "Error linking account" });
     }
   });
 
@@ -101,7 +139,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/users/:id", async (req: Request, res: Response) => {
+  app.get("/api/users/:id", requireAuth, requireSelf("id"), async (req: Request, res: Response) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
@@ -120,7 +158,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Tickets routes
-  app.get("/api/users/:userId/tickets", async (req: Request, res: Response) => {
+  app.get("/api/users/:userId/tickets", requireAuth, requireSelf(), async (req: Request, res: Response) => {
     try {
       const userId = parseInt(req.params.userId);
       if (isNaN(userId)) {
@@ -134,9 +172,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/tickets", async (req: Request, res: Response) => {
+  app.post("/api/tickets", requireAuth, resolveAuthUser, async (req: Request, res: Response) => {
     try {
       const ticketData = insertTicketSchema.parse(req.body);
+      ticketData.userId = req.dbUserId!;
       const ticket = await storage.createTicket(ticketData);
       res.status(201).json(ticket);
     } catch (error) {
@@ -148,7 +187,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Designs routes
-  app.get("/api/users/:userId/designs", async (req: Request, res: Response) => {
+  app.get("/api/users/:userId/designs", requireAuth, requireSelf(), async (req: Request, res: Response) => {
     try {
       const userId = parseInt(req.params.userId);
       if (isNaN(userId)) {
@@ -162,9 +201,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/designs", async (req: Request, res: Response) => {
+  app.post("/api/designs", requireAuth, resolveAuthUser, async (req: Request, res: Response) => {
     try {
       const designData = insertDesignSchema.parse(req.body);
+      designData.userId = req.dbUserId!;
       const design = await storage.createDesign(designData);
       res.status(201).json(design);
     } catch (error) {
@@ -176,7 +216,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Experiences routes
-  app.get("/api/users/:userId/experiences", async (req: Request, res: Response) => {
+  app.get("/api/users/:userId/experiences", requireAuth, requireSelf(), async (req: Request, res: Response) => {
     try {
       const userId = parseInt(req.params.userId);
       if (isNaN(userId)) {
@@ -190,9 +230,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/experiences", async (req: Request, res: Response) => {
+  app.post("/api/experiences", requireAuth, resolveAuthUser, async (req: Request, res: Response) => {
     try {
       const experienceData = insertExperienceSchema.parse(req.body);
+      experienceData.userId = req.dbUserId!;
       const experience = await storage.createExperience(experienceData);
       res.status(201).json(experience);
     } catch (error) {
@@ -235,7 +276,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/users/:userId/videos", async (req: Request, res: Response) => {
+  app.get("/api/users/:userId/videos", requireAuth, requireSelf(), async (req: Request, res: Response) => {
     try {
       const userId = parseInt(req.params.userId);
       if (isNaN(userId)) {
@@ -267,13 +308,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/videos", async (req: Request, res: Response) => {
+  app.post("/api/videos", requireAuth, resolveAuthUser, async (req: Request, res: Response) => {
     try {
       if (!isMuxConfigured()) {
         return res.status(503).json({ message: "MUX API not configured. Please set the environment variables." });
       }
 
       const videoData = insertVideoSchema.parse(req.body);
+      videoData.uploadedBy = req.dbUserId!;
 
       // Create MUX asset if a video URL is provided
       if (videoData.videoUrl) {
@@ -302,7 +344,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/videos/:id", async (req: Request, res: Response) => {
+  app.delete("/api/videos/:id", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
@@ -368,7 +410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/map-locations", async (req: Request, res: Response) => {
+  app.post("/api/map-locations", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const mapLocationData = insertMapLocationSchema.parse(req.body);
       const mapLocation = await storage.createMapLocation(mapLocationData);
@@ -381,7 +423,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/map-locations/:id", async (req: Request, res: Response) => {
+  app.patch("/api/map-locations/:id", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
@@ -400,7 +442,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/map-locations/:id", async (req: Request, res: Response) => {
+  app.delete("/api/map-locations/:id", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
@@ -1231,7 +1273,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Payment routes
-  app.get("/api/users/:userId/payments", async (req: Request, res: Response) => {
+  app.get("/api/users/:userId/payments", requireAuth, requireSelf(), async (req: Request, res: Response) => {
     try {
       const userId = parseInt(req.params.userId);
       if (isNaN(userId)) {

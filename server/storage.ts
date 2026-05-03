@@ -16,6 +16,9 @@ export interface IStorage {
   // User operations
   getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  getUserByFirebaseUid(firebaseUid: string): Promise<User | undefined>;
+  updateUserFirebaseUid(userId: number, firebaseUid: string): Promise<User>;
   createUser(user: InsertUser): Promise<User>;
   updateUserStripeInfo(userId: number, stripeInfo: { stripeCustomerId: string, stripeSubscriptionId: string }): Promise<User>;
   updateUserSubscriptionStatus(userId: number, status: string): Promise<User>;
@@ -128,12 +131,33 @@ export class MemStorage implements IStorage {
     );
   }
 
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.email === email,
+    );
+  }
+
+  async getUserByFirebaseUid(firebaseUid: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.firebaseUid === firebaseUid,
+    );
+  }
+
+  async updateUserFirebaseUid(userId: number, firebaseUid: string): Promise<User> {
+    const user = this.users.get(userId);
+    if (!user) throw new Error("User not found");
+    const updatedUser = { ...user, firebaseUid };
+    this.users.set(userId, updatedUser);
+    return updatedUser;
+  }
+
   async createUser(user: InsertUser): Promise<User> {
     const id = this.userIdCounter++;
     const newUser: User = { 
       ...user, 
       id, 
       createdAt: new Date(),
+      firebaseUid: user.firebaseUid ?? null,
       displayName: user.displayName ?? null,
       profileImage: user.profileImage ?? null,
       bio: user.bio ?? null,
@@ -751,6 +775,26 @@ export class DatabaseStorage implements IStorage {
   async getUserByUsername(username: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.username, username));
     return user || undefined;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user || undefined;
+  }
+
+  async getUserByFirebaseUid(firebaseUid: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.firebaseUid, firebaseUid));
+    return user || undefined;
+  }
+
+  async updateUserFirebaseUid(userId: number, firebaseUid: string): Promise<User> {
+    const [updatedUser] = await db
+      .update(users)
+      .set({ firebaseUid })
+      .where(eq(users.id, userId))
+      .returning();
+    if (!updatedUser) throw new Error("User not found");
+    return updatedUser;
   }
 
   async createUser(user: InsertUser): Promise<User> {
