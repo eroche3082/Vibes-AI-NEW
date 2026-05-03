@@ -18,14 +18,20 @@ try {
   console.error("Error loading credentials file:", error);
 }
 
-// Confirmed working API key for current functionality
-const API_KEY = 'AIzaSyByRQcsHT0AXxLsyPK2RrBZEwhe3T11q08'; 
+// Google API keys from environment variables
+const API_KEY = process.env.GOOGLE_API_KEY || '';
+const NEW_API_KEY = process.env.GOOGLE_NEW_API_KEY || '';
+const GROUP2_API_KEY = process.env.GOOGLE_GROUP2_API_KEY || '';
 
-// New API key for additional features
-const NEW_API_KEY = 'AIzaSyBUYoJ-RndERrcY9qkjD-2YGGY5m3Mzc0U';
-
-// Google Group 2 API Key (same as first but with more services activated)
-const GROUP2_API_KEY = 'AIzaSyByRQcsHT0AXxLsyPK2RrBZEwhe3T11q08';
+if (!API_KEY) {
+  console.warn('Missing GOOGLE_API_KEY environment variable. Gemini/YouTube/Vision/Speech functionality may be unavailable.');
+}
+if (!NEW_API_KEY) {
+  console.warn('Missing GOOGLE_NEW_API_KEY environment variable. Additional Gemini features may be unavailable.');
+}
+if (!GROUP2_API_KEY) {
+  console.warn('Missing GOOGLE_GROUP2_API_KEY environment variable. YouTube/Vision/Speech-to-Text/TTS functionality may be unavailable.');
+}
 
 // YouTube API Base URL
 const YOUTUBE_API_BASE = 'https://www.googleapis.com/youtube/v3';
@@ -101,7 +107,6 @@ export async function generateContent(prompt: string) {
     
     // Display relevant debugging information
     console.log(`API Key: ${API_KEY ? 'Configured' : 'Not configured'}`);
-    console.log(`API Key (first 8 characters): ${API_KEY ? API_KEY.substring(0, 8) + '...' : 'Not available'}`);
     
     // Reconstruct the URL with the current API key to make sure
     const geminiUrl = `https://generativelanguage.googleapis.com/v1/models/${MODEL_NAME}:generateContent?key=${API_KEY}`;
