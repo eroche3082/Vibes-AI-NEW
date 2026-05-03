@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { useAuthContext } from "./AuthProvider";
+import { useAuthContext } from "./AuthContext";
 
 export function LoginButton() {
   const { isAuthenticated, login, logout, loading } = useAuthContext();

@@ -21,7 +21,7 @@ import SettingsPage from "@/pages/settings";
 import AdminPanel from "@/pages/admin";
 import VideosPage from "@/pages/videos";
 import Phase2VerificationPage from "@/pages/phase2-verification";
-import { useAuthContext } from "@/components/auth/AuthProvider";
+import { useAuthContext } from "@/components/auth/AuthContext";
 
 // Lazy-loaded components
 const VertexAITestPage = React.lazy(() => import("./pages/vertexai-test"));

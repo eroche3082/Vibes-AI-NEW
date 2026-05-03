@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { LoginButton } from '@/components/auth/LoginButton';
-import { useAuthContext } from '@/components/auth/AuthProvider';
+import { useAuthContext } from '@/components/auth/AuthContext';
 
 interface SidebarProps {
   tabs: {

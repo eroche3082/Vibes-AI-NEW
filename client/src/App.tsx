@@ -19,7 +19,7 @@ import ArVrPage from "@/pages/ar-vr";
 import SettingsPage from "@/pages/settings";
 import AdminPanel from "@/pages/admin";
 import VideosPage from "@/pages/videos";
-import { useAuthContext } from "@/components/auth/AuthProvider";
+import { useAuthContext } from "@/components/auth/AuthContext";
 import { getOptimizedTabs } from "@/data/optimizedTabs";
 
 // Lazy-loaded components - AI & Tools
