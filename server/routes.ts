@@ -1230,7 +1230,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/products", async (req: Request, res: Response) => {
+  app.post("/api/products", requireAuth, requireAdmin, async (req: Request, res: Response) => {
     try {
       const productData = insertProductSchema.parse(req.body);
 
@@ -1287,16 +1287,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/create-payment-intent", async (req: Request, res: Response) => {
+  app.post("/api/create-payment-intent", requireAuth, resolveAuthUser, async (req: Request, res: Response) => {
     try {
       if (!stripe) {
         return res.status(503).json({ message: "Stripe is not configured. Please set the STRIPE_SECRET_KEY environment variable." });
       }
 
-      const { amount, userId, metadata } = req.body;
+      const userId = req.dbUserId!;
+      const { amount, metadata } = req.body;
 
-      if (!amount || !userId) {
-        return res.status(400).json({ message: "Amount and userId are required" });
+      if (!amount) {
+        return res.status(400).json({ message: "Amount is required" });
       }
 
       // Create the payment intent in Stripe
@@ -1304,7 +1305,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         amount: Math.round(amount * 100), // Convert to cents if not already
         currency: "usd",
         metadata: {
-          userId,
+          userId: String(userId),
           ...metadata
         },
       });
@@ -1335,18 +1336,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/confirm-payment", async (req: Request, res: Response) => {
+  app.post("/api/confirm-payment", requireAuth, resolveAuthUser, async (req: Request, res: Response) => {
     try {
+      if (!stripe) {
+        return res.status(503).json({ message: "Stripe is not configured" });
+      }
+
       const { paymentIntentId } = req.body;
 
       if (!paymentIntentId) {
         return res.status(400).json({ message: "Payment Intent ID is required" });
       }
 
-      // Find the payment in the database
-      // We're using a direct loop here since we don't have a getPaymentByStripeId method
-      // In a real app, you would add that method to the storage interface
-      const allPayments = await storage.getUserPayments(parseInt(req.body.userId));
+      // Retrieve the PaymentIntent directly from Stripe to verify its status
+      let stripePaymentIntent: Stripe.PaymentIntent;
+      try {
+        stripePaymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      } catch (stripeErr) {
+        console.error("Error retrieving PaymentIntent from Stripe:", stripeErr);
+        return res.status(400).json({ message: "Invalid payment intent" });
+      }
+
+      if (stripePaymentIntent.status !== "succeeded") {
+        return res.status(402).json({ message: "Payment has not been completed" });
+      }
+
+      // Defense-in-depth: verify the PaymentIntent's recorded userId matches
+      // the authenticated session user so one user cannot confirm another's intent
+      const userId = req.dbUserId!;
+      if (stripePaymentIntent.metadata?.userId !== String(userId)) {
+        console.warn(`PaymentIntent userId mismatch: metadata=${stripePaymentIntent.metadata?.userId} session=${userId}`);
+        return res.status(403).json({ message: "Payment intent does not belong to this account" });
+      }
+      const allPayments = await storage.getUserPayments(userId);
       const payment = allPayments.find(p => p.stripePaymentIntentId === paymentIntentId);
 
       if (!payment) {
@@ -1374,44 +1396,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
     let event: Stripe.Event;
 
-    if (webhookSecret) {
-      const sig = req.headers["stripe-signature"] as string;
-      try {
-        event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
-      } catch (err) {
-        console.error("Stripe webhook signature verification failed:", err instanceof Error ? err.message : String(err));
-        return res.status(400).json({ message: "Webhook signature verification failed" });
-      }
-    } else {
-      console.warn("STRIPE_WEBHOOK_SECRET not set — skipping signature verification");
-      event = req.body as Stripe.Event;
+    if (!webhookSecret) {
+      console.error("STRIPE_WEBHOOK_SECRET is not configured — rejecting webhook request");
+      return res.status(503).json({ message: "Webhook signature verification is not configured" });
+    }
+
+    const sig = req.headers["stripe-signature"] as string;
+    try {
+      event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+    } catch (err) {
+      console.error("Stripe webhook signature verification failed:", err instanceof Error ? err.message : String(err));
+      return res.status(400).json({ message: "Webhook signature verification failed" });
     }
 
     try {
       switch (event.type) {
-        case 'payment_intent.succeeded':
+        case 'payment_intent.succeeded': {
           // Handle successful payment
           const paymentIntent = event.data.object;
-          // Update the payment status in the database
-          // Again, we'd ideally have a getPaymentByStripePaymentIntentId method
-          const allPayments = await storage.getUserPayments(parseInt(paymentIntent.metadata.userId));
+          const metaUserId = parseInt(paymentIntent.metadata?.userId ?? "");
+          if (isNaN(metaUserId)) {
+            console.warn("Webhook payment_intent.succeeded: missing or invalid userId in metadata, skipping");
+            break;
+          }
+          const allPayments = await storage.getUserPayments(metaUserId);
           const payment = allPayments.find(p => p.stripePaymentIntentId === paymentIntent.id);
-
           if (payment) {
             await storage.updatePaymentStatus(payment.id, "succeeded");
           }
           break;
+        }
 
-        case 'payment_intent.payment_failed':
+        case 'payment_intent.payment_failed': {
           // Handle failed payment
           const failedPaymentIntent = event.data.object;
-          const failedPayments = await storage.getUserPayments(parseInt(failedPaymentIntent.metadata.userId));
+          const metaUserId = parseInt(failedPaymentIntent.metadata?.userId ?? "");
+          if (isNaN(metaUserId)) {
+            console.warn("Webhook payment_intent.payment_failed: missing or invalid userId in metadata, skipping");
+            break;
+          }
+          const failedPayments = await storage.getUserPayments(metaUserId);
           const failedPayment = failedPayments.find(p => p.stripePaymentIntentId === failedPaymentIntent.id);
-
           if (failedPayment) {
             await storage.updatePaymentStatus(failedPayment.id, "failed");
           }
           break;
+        }
 
         default:
           // Unhandled event type

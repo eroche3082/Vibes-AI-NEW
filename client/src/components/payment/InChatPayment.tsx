@@ -135,7 +135,6 @@ export function InChatPayment({
         // Create a PaymentIntent
         const { clientSecret, paymentId } = await createPaymentIntent(
           amount / 100, // Convert to dollars for the API
-          userId,
           {
             description,
             ...metadata
@@ -162,7 +161,7 @@ export function InChatPayment({
   const handlePaymentSuccess = async (paymentIntentId: string) => {
     try {
       // Confirm the payment on the backend
-      await confirmPayment(paymentIntentId, userId);
+      await confirmPayment(paymentIntentId);
       onSuccess();
     } catch (err: any) {
       toast({

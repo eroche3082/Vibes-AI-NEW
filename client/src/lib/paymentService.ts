@@ -3,19 +3,16 @@ import { apiRequest } from "./queryClient";
 /**
  * Create a payment intent with Stripe
  * @param amount Amount to charge (in dollars)
- * @param userId User ID making the payment
  * @param metadata Additional information about what is being purchased
  * @returns Payment intent client secret
  */
 export async function createPaymentIntent(
   amount: number, 
-  userId: number,
   metadata: Record<string, any> = {}
 ): Promise<{ clientSecret: string; paymentId: number }> {
   try {
     const response = await apiRequest("POST", "/api/create-payment-intent", {
       amount,
-      userId,
       metadata
     });
 
@@ -34,17 +31,14 @@ export async function createPaymentIntent(
 /**
  * Confirm a payment was successful
  * @param paymentIntentId The Stripe payment intent ID
- * @param userId User ID who made the payment
  * @returns Confirmation response
  */
 export async function confirmPayment(
-  paymentIntentId: string,
-  userId: number
+  paymentIntentId: string
 ): Promise<{ success: boolean; payment: any }> {
   try {
     const response = await apiRequest("POST", "/api/confirm-payment", {
-      paymentIntentId,
-      userId
+      paymentIntentId
     });
 
     if (!response.ok) {
