@@ -1094,7 +1094,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/vibra-chat/verify", async (req: Request, res: Response) => {
+  app.get("/api/vibra-chat/verify", requireAdminKey, async (req: Request, res: Response) => {
     try {
       const report = await getVerificationReport();
       res.json(report);
@@ -1686,7 +1686,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // System health check endpoint
-  app.get("/api/health", async (req: Request, res: Response) => {
+  app.get("/api/health", requireAdminKey, async (req: Request, res: Response) => {
     try {
       const healthStatus = {
         status: "healthy",
