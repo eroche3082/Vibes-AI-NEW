@@ -57,3 +57,7 @@ args = "echo \"✅ Stripe setup complete! Visit /stripe-health for dashboard\""
 integrations = ["firebase_barebones_javascript:1.0.0", "javascript_gemini:1.0.0"]
 stack = "FULLSTACK_JS"
 expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000

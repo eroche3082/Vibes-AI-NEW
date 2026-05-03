@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertFestivalSchema, insertUserSchema, insertTicketSchema, insertDesignSchema, insertExperienceSchema, insertVideoSchema, insertPaymentSchema, insertProductSchema, insertMapLocationSchema } from "@shared/schema";
 import { z } from "zod";
 import Stripe from "stripe";
+import { requireAdminKey, sanitizeError } from "./middleware/auth";
 import { 
   createMuxAsset, 
   getMuxAsset, 
@@ -284,7 +285,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const playbackResult = await createPlaybackId(asset.id);
           videoData.muxPlaybackId = playbackResult.id;
         } catch (muxError) {
-          return res.status(500).json({ message: "Failed to create MUX asset", error: muxError instanceof Error ? muxError.message : String(muxError) });
+          return res.status(500).json({ message: "Failed to create MUX asset", error: sanitizeError(muxError) });
         }
       } else {
         return res.status(400).json({ message: "Video URL is required" });
@@ -423,7 +424,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // API Vertex AI routes
-  app.get("/api/vertex-ai/test", async (req: Request, res: Response) => {
+  app.get("/api/vertex-ai/test", requireAdminKey, async (req: Request, res: Response) => {
     try {
       const result = await vertexAI.testConnection();
       res.json(result);
@@ -432,7 +433,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error testing Vertex AI connection",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -452,7 +453,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error generating content with Vertex AI",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -533,8 +534,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Send a quick response in case of error
       res.status(500).json({ 
         success: false, 
-        message: "Error processing message with Vertex AI: " + 
-          (error instanceof Error ? error.message : String(error)),
+        message: "Error processing message with Vertex AI",
         fallbackResponse: {
           role: "assistant",
           content: "Tomorrowland is one of the largest and most famous electronic music festivals in the world. It is held annually in Boom, Belgium, and is known for its impressive stages, visual effects, and performances by the best international DJs.",
@@ -778,7 +778,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error generating image prompt",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -866,7 +866,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error generating weather recommendations",
-        error: error instanceof Error ? error.message : String(error),
         fallbackResponse: {
           text: `We couldn't provide specific weather recommendations for ${req.body.festival || 'the festival'} at this time. Please check a weather service for ${req.body.location || 'the festival location'} during ${req.body.dates || 'the event dates'}.`,
           model: "fallback"
@@ -897,7 +896,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error searching for festival videos",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -941,7 +940,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error analyzing festival image",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -991,7 +990,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error converting text to speech",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -1035,7 +1034,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error converting speech to text",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -1048,7 +1047,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error in Vibra Chat processing:", error);
       res.status(500).json({
         error: "Internal server error in chat processing",
-        details: error instanceof Error ? error.message : String(error)
+        details: sanitizeError(error)
       });
     }
   });
@@ -1061,12 +1060,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error verifying Vibra Chat:", error);
       res.status(500).json({
         error: "Failed to verify Vibra Chat status",
-        details: error instanceof Error ? error.message : String(error)
+        details: sanitizeError(error)
       });
     }
   });
 
-  app.get("/api/phase2-verification", async (req: Request, res: Response) => {
+  app.get("/api/phase2-verification", requireAdminKey, async (req: Request, res: Response) => {
     try {
       // Detailed phase 2 verification report
       const report = {
@@ -1156,7 +1155,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(report);
     } catch (error) {
       console.error("Error generating Phase 2 verification report:", error);
-      res.status(500).json({ error: "Error generating Phase 2 verification report", details: error instanceof Error ? error.message : String(error) });
+      res.status(500).json({ error: "Error generating Phase 2 verification report", details: sanitizeError(error) });
     }
   });
 
@@ -1289,7 +1288,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error creating payment intent:", error);
       res.status(500).json({ 
         message: "Error creating payment intent",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -1320,7 +1319,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error confirming payment:", error);
       res.status(500).json({ 
         message: "Error confirming payment",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -1330,9 +1329,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(503).json({ message: "Stripe is not configured" });
     }
 
-    // This would normally validate the webhook signature, but for simplicity we're skipping that
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    let event: Stripe.Event;
 
-    const event = req.body;
+    if (webhookSecret) {
+      const sig = req.headers["stripe-signature"] as string;
+      try {
+        event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+      } catch (err) {
+        console.error("Stripe webhook signature verification failed:", err instanceof Error ? err.message : String(err));
+        return res.status(400).json({ message: "Webhook signature verification failed" });
+      }
+    } else {
+      console.warn("STRIPE_WEBHOOK_SECRET not set — skipping signature verification");
+      event = req.body as Stripe.Event;
+    }
 
     try {
       switch (event.type) {
@@ -1370,7 +1381,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error handling Stripe webhook:", error);
       res.status(500).json({ 
         message: "Error handling Stripe webhook",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
@@ -1384,7 +1395,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: "Error testing RapidAPI connection", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1402,7 +1413,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching music events", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1425,7 +1436,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching hotels", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1443,7 +1454,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching weather", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1465,7 +1476,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching flights", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1483,7 +1494,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching festival information", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1501,7 +1512,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error generating fashion recommendations", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1520,7 +1531,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error querying Perplexity API", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1539,7 +1550,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching event details", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1553,7 +1564,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching Printify shops", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1565,7 +1576,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error testing Printify connection", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1583,7 +1594,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching Printify products", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1595,7 +1606,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error fetching Printify blueprints", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1627,7 +1638,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({ 
         message: "Error creating Printify product", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1681,13 +1692,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       res.status(500).json({
         status: "unhealthy",
-        error: error instanceof Error ? error.message : String(error)
+        error: sanitizeError(error)
       });
     }
   });
 
-  // Add deployment checker endpoint
-  app.get("/api/deployment/check", async (req: Request, res: Response) => {
+  // Add deployment checker endpoint (admin-protected)
+  app.get("/api/deployment/check", requireAdminKey, async (req: Request, res: Response) => {
     try {
       const checker = new DeploymentChecker();
       const report = await checker.runFullAudit();
@@ -1696,13 +1707,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error in deployment check:", error);
       res.status(500).json({ 
         message: "Error during deployment check", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
 
-  // Stripe LIVE health check endpoints
-  app.get("/api/stripe/health", async (req: Request, res: Response) => {
+  // Stripe LIVE health check endpoints (admin-protected)
+  app.get("/api/stripe/health", requireAdminKey, async (req: Request, res: Response) => {
     try {
       const { StripeHealthReporter } = await import('./stripe-health-report');
       const reporter = new StripeHealthReporter();
@@ -1718,7 +1729,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         status: 'error',
         message: "Error during Stripe health check", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
@@ -1735,12 +1746,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         status: 'error',
         message: "Error fetching Stripe plans", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
 
-  app.post("/api/stripe/setup-plans", async (req: Request, res: Response) => {
+  app.post("/api/stripe/setup-plans", requireAdminKey, async (req: Request, res: Response) => {
     try {
       if (!process.env.STRIPE_SECRET_KEY?.startsWith('sk_live_')) {
         return res.status(400).json({
@@ -1763,7 +1774,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         status: 'error',
         message: "Error setting up Stripe plans", 
-        error: error instanceof Error ? error.message : String(error) 
+        error: sanitizeError(error) 
       });
     }
   });
