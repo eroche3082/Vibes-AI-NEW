@@ -106,7 +106,6 @@
     "@vitejs/plugin-react": "^4.3.2",
     "autoprefixer": "^10.4.20",
     "drizzle-kit": "^0.31.10",
-    "esbuild": "^0.25.0",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.1",
@@ -117,6 +116,7 @@
     "bufferutil": "^4.0.8"
   },
   "overrides": {
+    "esbuild": "^0.25.0",
     "gaxios": ">=6.8.0",
     "@tootallnate/once": ">=3.0.1",
     "uuid": ">=10.0.1"

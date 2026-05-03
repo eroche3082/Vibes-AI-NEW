@@ -1,1 +1,1 @@
-export { useAuthContext } from '@/components/auth/AuthProvider';
+export { useAuthContext } from '@/components/auth/AuthContext';
